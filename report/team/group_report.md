@@ -1,6 +1,6 @@
 # Day 26 · NhomABCDE · K5-L2
 
-Bản tổng hợp tạm từ STT 1 (`8e4ac6c`) và [STT 5](2A202603206_PhungDanhKhoa.md). Phần STT 5 và báo cáo này có AI hỗ trợ. Chưa có kết quả ghép đủ năm đoạn.
+Bản tổng hợp tạm từ STT 1 (`8e4ac6c`), [STT 2](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/commit/8a7845d) và [STT 5](2A202603206_PhungDanhKhoa.md). Phần STT 2, STT 5 và báo cáo này có AI hỗ trợ. Chưa có kết quả ghép đủ năm đoạn.
 
 ## 1. Phân công và phạm vi
 
@@ -8,12 +8,12 @@ Theo [TEAM.md](../../TEAM.md), Tiến phụ trách frame 0–3 và ghép bài, V
 
 ## 2. Hiệu chỉnh và quy trình nối đoạn
 
-Hai frame hiệu chỉnh là 0 và 12. Ở frame 0, xe van xanh còn rất xa. Đến frame 12 xe đã tiến gần, còn người đi xe đạp ở gần mép trái phía trước. Việc kiểm tra lớp và hướng cần bám vào ảnh, số điểm và chuyển động qua các frame liền kề. [Sổ quyết định](../../QUYET_DINH.md) chưa có biên bản thống nhất hoặc số bất đồng đầu buổi.
+Hai frame hiệu chỉnh là 0 và 12. Ở frame 0, xe van xanh còn rất xa. Đến frame 12 xe đã tiến gần, còn người đi xe đạp ở gần mép trái phía trước. Việc kiểm tra lớp và hướng cần bám vào ảnh, số điểm và chuyển động qua các frame liền kề. Theo [sổ quyết định của Vinh](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/8a7845d/QUYET_DINH.md), bản tham khảo có 18 khối ở frame 0 và 13 ở frame 12. Tiến giữ 15 khối ở frame 0 sau khi loại xe buýt, xe van và xe đỗ xa. Chưa có số đếm độc lập của cả năm người.
 
 | Frame gối | Hai đoạn cần so | Dữ liệu hiện có |
 |---|---|---|
-| 3 | Tiến và Vinh | Phía Tiến có 17 khối, cần rà gid 16 |
-| 7 | Vinh và Phong | Chưa có hai bản xuất |
+| 3 | Tiến và Vinh | 17 cặp khớp cả hai phase, cần kiểm tra số điểm gid 16 |
+| 7 | Vinh và Phong | Vinh có 14 khối P1 và 15 lượt P2, gid 13 bị che. Chờ Phong |
 | 11 | Phong và Quý | Chưa có hai bản xuất |
 | 16 | Quý và Khoa | Phía Khoa có 9 khối, ID tạm |
 
@@ -22,9 +22,23 @@ Hai frame hiệu chỉnh là 0 và 12. Ở frame 0, xe van xanh còn rất xa. �
 | Đoạn | Khối P1 | Track P2 | Lượt hiện P2 | Khối P1 khớp P2 |
 |---|---:|---:|---:|---:|
 | 0–3 | 66 | 17 | 66 | 66 |
+| 3–7 | 79 | 17 | 81 | 79 |
 | 16–24 | 71 | 11 | 73 | 71 |
 
-Cột cuối so lớp, frame và hình học giữa hai phase trong cùng một đoạn. Đếm track từng đoạn có thể trùng vật khi ghép chuỗi. Hai lượt bổ sung ở đoạn cuối là các khối đánh dấu che khuất.
+Cột cuối so lớp, frame và hình học giữa hai phase trong cùng một đoạn. Đếm track từng đoạn có thể trùng vật khi ghép chuỗi. Vinh giữ liên kết qua frame 4 và 7, Khoa qua frame 19 và 22. Mỗi đoạn vì vậy có thêm hai lượt hiện ở P2.
+
+### Frame 3 · Tiến và Vinh
+
+Chạy `khoi` và `so_sanh` trong [ghep.py](../../tools/ghep.py) cho hai đoạn 0–3 và 3–7, lần lượt trên các tệp `goc/` và bản làm việc. Một cặp có thể phát sinh nhiều dòng lỗi.
+
+| Phase | Dòng lỗi gốc | Sau sửa | Thành phần lỗi gốc |
+|---|---:|---:|---|
+| P1 | 3 | 0 | 2 lệch kích thước, 1 khối chỉ Vinh gán |
+| P2 | 20 | 0 | 17 khác gid, 2 lệch kích thước, 1 khối chỉ Vinh gán |
+
+Trong 17 cặp, độ lệch kích thước lớn nhất giảm từ 18,04% xuống 1,11%. Chênh yaw lớn nhất giữ ở 8,29°, dưới ngưỡng 15°. Kết quả này xác nhận hai bên khớp theo tiêu chí ghép. Việc kiểm tra số điểm LiDAR vẫn cần làm riêng.
+
+### Toàn bộ bốn frame gối
 
 | Báo cáo ghép | Bất đồng lần đầu | Sau sửa | Lỗi phổ biến nhất |
 |---|---|---|---|
@@ -35,11 +49,11 @@ Cột cuối so lớp, frame và hình học giữa hai phase trong cùng một 
 
 1. **Frame 3, Car gid 16.** Khối của Tiến chứa 9 điểm. Cần đối chiếu hình chiếu cạnh với đoạn Vinh để phân biệt vật thiếu điểm và khối cắt mất một phần thân. Chưa có quyết định loại vật.
 2. **Frame 0–3, Car gid 13.** Chiều dài dao động 0,288 m trong khi yaw gần như giữ nguyên. Đề xuất cố định kích thước từ frame thấy rõ nhất, sau đó chỉnh tâm và hướng. Cần kiểm lại cùng xe khi xuất hiện ở đoạn cuối.
-3. **Frame 19 và 22, hai người đi bộ xa phía phải.** Khối dự kiến còn lần lượt 3 và 4 điểm. Bản STT 5 bỏ hai khối dưới ngưỡng ở P1, giữ liên kết ở P2 bằng cờ Occluded cho gid tạm 18 và 19. Cần rà ảnh trước và sau cột che, đồng thời kiểm tra [sổ ID](../../SO_ID.csv) trước khi chốt.
+3. **Frame 19 và 22, hai người đi bộ xa phía phải.** Khối dự kiến còn lần lượt 3 và 4 điểm. Bản STT 5 bỏ hai khối dưới ngưỡng ở P1, giữ liên kết ở P2 bằng cờ Occluded cho gid tạm 18 và 19. Ảnh các frame 18–20 và 21–23 cho thấy hai người đi qua vùng có cột che ở vỉa hè phải. Cần kiểm tra [sổ ID](../../SO_ID.csv) trước khi chốt.
 
 ## 5. Đóng góp đã có bằng chứng
 
-Tiến đã xuất P1 và P2 cho 0–3. Khoa có hai bản xuất CVAT cho 16–24, kết quả đối chiếu hình học 0–3 và bảng rà frame gối. Phần việc còn lại của nhóm cần đối chiếu các tệp từng thành viên và [biên bản kiểm chéo](../../KIEM_CHEO.md) khi có dữ liệu.
+Tiến đã xuất P1 và P2 cho 0–3. Vinh đã đồng bộ 17 ID tại frame 3 và lập bảng bàn giao frame 7. Khoa có hai bản xuất CVAT cho 16–24, kết quả đối chiếu hình học 0–3 và bảng rà frame gối. Phần việc còn lại của nhóm cần đối chiếu các tệp từng thành viên và [biên bản kiểm chéo](../../KIEM_CHEO.md) khi có dữ liệu.
 
 ## 6. Đề xuất cho lần sau
 
