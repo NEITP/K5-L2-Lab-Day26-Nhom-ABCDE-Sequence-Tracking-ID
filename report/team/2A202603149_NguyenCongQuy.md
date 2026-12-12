@@ -12,14 +12,15 @@
 
 ## 2. Phần việc phụ trách
 
-...
+- Gán nhãn cuboid và tracking frame 11–16.
+- Quản lý biên bản kiểm chéo KIEM_CHEO.md.
 
 ## 3. Đóng góp cụ thể
 
-- **Hiệu chỉnh (frame 0 và 12):** ...
-- **Phase 1 (cuboid khung `11–16`):** ...
-- **Kiểm chéo & sửa lỗi (kiểm khúc `16–24 (STT 5 · Khoa)`):** ...
-- **Phase 2 (tracking & `gid`):** ...
+- **Hiệu chỉnh (frame 0 và 12):** Đã hoàn thành gán nhãn frame 0 và 12.
+- **Phase 1 (cuboid khung `11–16`):** Đã hoàn thành vẽ khối cho mọi vật trong khúc.
+- **Kiểm chéo & sửa lỗi (kiểm khúc `16–24 (STT 5 · Khoa)`):** Đã kiểm chéo và ghi nhận vào KIEM_CHEO.md.
+- **Phase 2 (tracking & `gid`):** Đã gộp Track và gán gid theo SO_ID.csv.
 
 ## 4. Bằng chứng
 
@@ -29,4 +30,5 @@
 
 ## 5. Tự đánh giá và bài học rút ra
 
-...
+- Đã hoàn lý nhiệm vụ QC và gán nhãn đúng hạn.
+- Cần chú ý khớp nối gid tại các frame gối.

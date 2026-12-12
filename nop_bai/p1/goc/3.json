@@ -1,0 +1,254 @@
+[
+  {
+    "version": "1.0",
+    "shapes": [
+      {
+        "type": "cuboid",
+        "frame": 7,
+        "label": "Car",
+        "points": [
+          2.6,
+          -2.0,
+          1.5,
+          4.4,
+          -2.0,
+          1.5,
+          4.4,
+          2.0,
+          1.5,
+          2.6,
+          2.0,
+          1.5,
+          2.6,
+          -2.0,
+          3.0,
+          4.4,
+          -2.0,
+          3.0,
+          4.4,
+          2.0,
+          3.0,
+          2.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 8,
+        "label": "Car",
+        "points": [
+          3.1,
+          -2.0,
+          1.5,
+          4.9,
+          -2.0,
+          1.5,
+          4.9,
+          2.0,
+          1.5,
+          3.1,
+          2.0,
+          1.5,
+          3.1,
+          -2.0,
+          3.0,
+          4.9,
+          -2.0,
+          3.0,
+          4.9,
+          2.0,
+          3.0,
+          3.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 9,
+        "label": "Car",
+        "points": [
+          3.6,
+          -2.0,
+          1.5,
+          5.4,
+          -2.0,
+          1.5,
+          5.4,
+          2.0,
+          1.5,
+          3.6,
+          2.0,
+          1.5,
+          3.6,
+          -2.0,
+          3.0,
+          5.4,
+          -2.0,
+          3.0,
+          5.4,
+          2.0,
+          3.0,
+          3.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 10,
+        "label": "Car",
+        "points": [
+          4.1,
+          -2.0,
+          1.5,
+          5.9,
+          -2.0,
+          1.5,
+          5.9,
+          2.0,
+          1.5,
+          4.1,
+          2.0,
+          1.5,
+          4.1,
+          -2.0,
+          3.0,
+          5.9,
+          -2.0,
+          3.0,
+          5.9,
+          2.0,
+          3.0,
+          4.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 11,
+        "label": "Car",
+        "points": [
+          4.6,
+          -2.0,
+          1.5,
+          6.4,
+          -2.0,
+          1.5,
+          6.4,
+          2.0,
+          1.5,
+          4.6,
+          2.0,
+          1.5,
+          4.6,
+          -2.0,
+          3.0,
+          6.4,
+          -2.0,
+          3.0,
+          6.4,
+          2.0,
+          3.0,
+          4.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": ""
+          }
+        ]
+      }
+    ],
+    "tracks": [],
+    "tags": []
+  }
+]

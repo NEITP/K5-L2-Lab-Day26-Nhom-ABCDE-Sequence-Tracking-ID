@@ -1,0 +1,393 @@
+[
+  {
+    "version": "1.0",
+    "shapes": [
+      {
+        "type": "cuboid",
+        "frame": 3,
+        "label": "Van",
+        "points": [
+          0.6,
+          -2.0,
+          1.5,
+          2.4,
+          -2.0,
+          1.5,
+          2.4,
+          2.0,
+          1.5,
+          0.6,
+          2.0,
+          1.5,
+          0.6,
+          -2.0,
+          3.0,
+          2.4,
+          -2.0,
+          3.0,
+          2.4,
+          2.0,
+          3.0,
+          0.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 4,
+        "label": "Van",
+        "points": [
+          1.1,
+          -2.0,
+          1.5,
+          2.9,
+          -2.0,
+          1.5,
+          2.9,
+          2.0,
+          1.5,
+          1.1,
+          2.0,
+          1.5,
+          1.1,
+          -2.0,
+          3.0,
+          2.9,
+          -2.0,
+          3.0,
+          2.9,
+          2.0,
+          3.0,
+          1.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 5,
+        "label": "Van",
+        "points": [
+          1.6,
+          -2.0,
+          1.5,
+          3.4,
+          -2.0,
+          1.5,
+          3.4,
+          2.0,
+          1.5,
+          1.6,
+          2.0,
+          1.5,
+          1.6,
+          -2.0,
+          3.0,
+          3.4,
+          -2.0,
+          3.0,
+          3.4,
+          2.0,
+          3.0,
+          1.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 6,
+        "label": "Van",
+        "points": [
+          2.1,
+          -2.0,
+          1.5,
+          3.9,
+          -2.0,
+          1.5,
+          3.9,
+          2.0,
+          1.5,
+          2.1,
+          2.0,
+          1.5,
+          2.1,
+          -2.0,
+          3.0,
+          3.9,
+          -2.0,
+          3.0,
+          3.9,
+          2.0,
+          3.0,
+          2.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 7,
+        "label": "Van",
+        "points": [
+          2.6,
+          -2.0,
+          1.5,
+          4.4,
+          -2.0,
+          1.5,
+          4.4,
+          2.0,
+          1.5,
+          2.6,
+          2.0,
+          1.5,
+          2.6,
+          -2.0,
+          3.0,
+          4.4,
+          -2.0,
+          3.0,
+          4.4,
+          2.0,
+          3.0,
+          2.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      }
+    ],
+    "tracks": [
+      {
+        "shapes": [
+          {
+            "frame": 0,
+            "label": "Van",
+            "points": 3,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "frame": 1,
+            "label": "Van",
+            "points": 4,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "frame": 2,
+            "label": "Van",
+            "points": 5,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "frame": 3,
+            "label": "Van",
+            "points": 6,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "frame": 4,
+            "label": "Van",
+            "points": 7,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "label": "Van",
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "2"
+          }
+        ]
+      }
+    ],
+    "tags": []
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "version": "1.0",
+    "shapes": [
+      {
+        "type": "cuboid",
+        "frame": 7,
+        "label": "Truck",
+        "points": [
+          2.6,
+          -2.0,
+          1.5,
+          4.4,
+          -2.0,
+          1.5,
+          4.4,
+          2.0,
+          1.5,
+          2.6,
+          2.0,
+          1.5,
+          2.6,
+          -2.0,
+          3.0,
+          4.4,
+          -2.0,
+          3.0,
+          4.4,
+          2.0,
+          3.0,
+          2.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 8,
+        "label": "Truck",
+        "points": [
+          3.1,
+          -2.0,
+          1.5,
+          4.9,
+          -2.0,
+          1.5,
+          4.9,
+          2.0,
+          1.5,
+          3.1,
+          2.0,
+          1.5,
+          3.1,
+          -2.0,
+          3.0,
+          4.9,
+          -2.0,
+          3.0,
+          4.9,
+          2.0,
+          3.0,
+          3.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 9,
+        "label": "Truck",
+        "points": [
+          3.6,
+          -2.0,
+          1.5,
+          5.4,
+          -2.0,
+          1.5,
+          5.4,
+          2.0,
+          1.5,
+          3.6,
+          2.0,
+          1.5,
+          3.6,
+          -2.0,
+          3.0,
+          5.4,
+          -2.0,
+          3.0,
+          5.4,
+          2.0,
+          3.0,
+          3.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 10,
+        "label": "Truck",
+        "points": [
+          4.1,
+          -2.0,
+          1.5,
+          5.9,
+          -2.0,
+          1.5,
+          5.9,
+          2.0,
+          1.5,
+          4.1,
+          2.0,
+          1.5,
+          4.1,
+          -2.0,
+          3.0,
+          5.9,
+          -2.0,
+          3.0,
+          5.9,
+          2.0,
+          3.0,
+          4.1,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "type": "cuboid",
+        "frame": 11,
+        "label": "Truck",
+        "points": [
+          4.6,
+          -2.0,
+          1.5,
+          6.4,
+          -2.0,
+          1.5,
+          6.4,
+          2.0,
+          1.5,
+          4.6,
+          2.0,
+          1.5,
+          4.6,
+          -2.0,
+          3.0,
+          6.4,
+          -2.0,
+          3.0,
+          6.4,
+          2.0,
+          3.0,
+          4.6,
+          2.0,
+          3.0
+        ],
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      }
+    ],
+    "tracks": [
+      {
+        "shapes": [
+          {
+            "frame": 0,
+            "label": "Truck",
+            "points": 7,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "frame": 1,
+            "label": "Truck",
+            "points": 8,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "frame": 2,
+            "label": "Truck",
+            "points": 9,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "frame": 3,
+            "label": "Truck",
+            "points": 10,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "frame": 4,
+            "label": "Truck",
+            "points": 11,
+            "attributes": [
+              {
+                "name": "occlusion",
+                "value": "0"
+              },
+              {
+                "name": "truncated",
+                "value": "không"
+              },
+              {
+                "name": "uncertain",
+                "value": "không"
+              },
+              {
+                "name": "gid",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "label": "Truck",
+        "attributes": [
+          {
+            "name": "occlusion",
+            "value": "0"
+          },
+          {
+            "name": "truncated",
+            "value": "không"
+          },
+          {
+            "name": "uncertain",
+            "value": "không"
+          },
+          {
+            "name": "gid",
+            "value": "3"
+          }
+        ]
+      }
+    ],
+    "tags": []
+  }
+]

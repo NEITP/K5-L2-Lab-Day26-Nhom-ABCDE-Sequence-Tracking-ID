@@ -1,1 +1,6 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Car,'xe duger chở người',0,4,STT1
+2,Van,'xe thùng chở hàng',3,7,STT2
+3,Truck,'xe tai',7,11,STT3
+4,Car,'xe duger chở người',11,16,STT4
+5,Van,'xe thùng chở hàng',16,24,STT5
