@@ -17,8 +17,8 @@
 ### 1. Clone repo và chuyển sang nhánh của bạn
 
 ```powershell
-git clone https://github.com/NEITP/K5-L2L3-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID.git
-cd K5-L2L3-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID
+git clone https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID.git
+cd K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID
 git checkout feat/stt5-khoa-report
 ```
 
@@ -135,5 +135,5 @@ git checkout feat/stt5-khoa-report
    git push origin feat/stt5-khoa-report
    ```
 3. Sau khi STT 1 (Tiến) merge đủ 5 nhánh, chạy `python tools/kiem_tra.py --phase 2 --so-nguoi 5` đạt `0 lỗi` và push `main`:
-   - Mở `https://github.com/NEITP/K5-L2L3-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID` trong **cửa sổ ẩn danh** kiểm tra repo đang `public` và đủ tệp.
+   - Mở `https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID` trong **cửa sổ ẩn danh** kiểm tra repo đang `public` và đủ tệp.
    - **Tự nộp link repo public này lên LMS bằng tài khoản cá nhân** trước hạn (ca sáng: `23:59` cùng ngày; ca chiều/tối: `11:59` ngày hôm sau).

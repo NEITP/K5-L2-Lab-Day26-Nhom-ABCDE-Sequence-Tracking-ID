@@ -8,7 +8,7 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Tóm tắt kết quả buổi hiệu chỉnh frame 0 và frame 12 (số điểm bất đồng ban đầu, các quy ước nhóm đã chốt trong `QUYET_DINH.md`).
+Tóm tắt kết quả buổi hiệu chỉnh frame 0 và frame 12 (số điểm bất đồng ban đầu, các quy ước nhóm đã chốt trong [QUYET_DINH.md](../../QUYET_DINH.md)).
 
 ...
 
@@ -35,6 +35,6 @@ Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEA
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 
-Những quy ước nào nhóm thấy nên bổ sung vào `GUIDELINE.md` hoặc quy trình kiểm chéo để giảm sai lệch giữa các thành viên:
+Những quy ước nào nhóm thấy nên bổ sung vào [GUIDELINE.md](../../GUIDELINE.md) hoặc quy trình kiểm chéo để giảm sai lệch giữa các thành viên:
 
 ...
