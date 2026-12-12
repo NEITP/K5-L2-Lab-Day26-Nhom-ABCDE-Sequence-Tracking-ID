@@ -33,6 +33,24 @@ P2 có 11 track giữ nguyên kích thước trong đoạn. Mỗi khối P1 có 
 
 Các số 6–16 trong bảng dựa vào dấu hiệu nhận dạng từ đoạn Tiến. Số 18 và 19 là đề xuất cục bộ. Cần đối chiếu toàn bộ ID ở frame 16 với Quý và Phong trước khi ghép.
 
+### Bàn giao frame 16 cho STT 4
+
+Tọa độ và kích thước tính bằng mét. Góc yaw tính bằng độ quanh trục z. Số điểm được đếm trực tiếp trong từng khối xoay ở frame 16.
+
+| gid tạm | Lớp | x / y / z | Dài × rộng × cao | Yaw (°) | Điểm |
+|---:|---|---|---|---:|---:|
+| 6 | Pedestrian | 24.68 / 9.04 / 0.47 | 0.64 × 0.56 × 1.80 | 1.1 | 90 |
+| 7 | Pedestrian | 24.68 / 8.49 / 0.42 | 0.62 × 0.55 × 1.71 | 1.1 | 74 |
+| 8 | Pedestrian | 30.40 / -3.29 / 0.45 | 0.73 × 0.61 × 1.76 | 176.5 | 113 |
+| 9 | Pedestrian | 30.68 / -4.08 / 0.45 | 0.73 × 0.61 × 1.77 | 176.5 | 99 |
+| 10 | Pedestrian | 30.65 / -4.75 / 0.50 | 0.73 × 0.61 × 1.87 | 176.5 | 112 |
+| 12 | Car | 23.53 / 6.52 / 0.26 | 4.08 × 1.79 × 1.60 | 180.5 | 1169 |
+| 15 | Van | 26.25 / 3.99 / 0.45 | 4.63 × 1.94 × 1.98 | 178.8 | 1197 |
+| 18 | Pedestrian | 49.85 / -5.72 / 0.41 | 0.69 × 0.59 × 1.70 | 173.6 | 25 |
+| 19 | Pedestrian | 49.94 / -6.56 / 0.47 | 0.70 × 0.61 × 1.80 | 176.5 | 22 |
+
+Đối chiếu với frame 7 của Vinh (`8a7845d`), bảy ID 6, 7, 8, 9, 10, 12 và 15 trùng lớp và có cùng thứ tự ngang trong từng nhóm người. Hai người 6 và 7 có cùng x tại frame 16, nhưng người 6 sát tường hơn (y = 9,04 m so với 8,49 m). Với nhóm đi ngược chiều, thứ tự từ gần lòng đường ra phía ngoài là 8, 9, 10. Cần theo tiếp qua các frame 8–15 để xác nhận danh tính. Hai ID 18 và 19 chưa có ở frame 7, nên ưu tiên dùng số đã cấp ở đoạn giữa nếu tìm thấy cùng người.
+
 ## Kiểm chéo STT 1
 
 Đối chiếu commit `8e4ac6c` cho thấy 66 khối P1 khớp hình học với 66 lượt hiện của 17 track P2. Không có ID lặp trong cùng frame. Hai vấn đề cần chuyển cho chủ khúc và QC cùng kiểm tra lại.
