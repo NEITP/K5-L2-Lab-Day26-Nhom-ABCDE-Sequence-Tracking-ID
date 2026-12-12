@@ -2,8 +2,8 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Số thành viên: ...
+- Tên nhóm: NhomABCDE (Lớp K5-L2)
+- Số thành viên: 5 (khúc frame: STT 1 `0–3`, STT 2 `3–7`, STT 3 `7–11`, STT 4 `11–16`, STT 5 `16–24`; frame gối: `3, 7, 11, 16`)
 - Thành viên, MSSV, khúc frame và vai trò: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
@@ -31,7 +31,7 @@ Nêu 3 trường hợp khó nhất nhóm gặp phải (ghi rõ frame, vật / `g
 
 ## 5. Tổng hợp đóng góp
 
-Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEAM.md) và các tệp `report/team/<MSSV>_<HoTen>.md`.
+Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEAM.md) và 5 tệp báo cáo cá nhân trong `report/team/`.
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 
