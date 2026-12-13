@@ -56,11 +56,15 @@ Tâm khối trong hệ tọa độ PCD của bài, đơn vị mét. STT 4 có th
 | 15 | Van | 31.29 | 3.50 | -0.78 |
 | 17 | Pedestrian | 22.61 | -9.06 | -0.70 |
 
-### Kết quả kiểm chéo STT 4
+### Kết quả kiểm chéo bản ban đầu của STT 4
 
 Đối chiếu commit [7899058 của Quý](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/commit/7899058) với bản xuất riêng của từng chủ khúc. P1 của Quý có một Car ở mỗi frame 11–16. Ở frame 11, hàm ghép không tìm được cặp nào giữa 12 Shape của Phong và một Shape của Quý. Ở frame 16, kết quả tương tự giữa một Shape của Quý và chín Shape của Khoa. Tổng cộng 23 dòng bất đồng. Cả sáu Shape STT 4 đều lưu 24 số theo tám đỉnh. Công cụ ghép của bài đọc tâm, góc quay và kích thước từ các vị trí đầu của mảng.
 
 Ở P2 của Quý, keyframe đầu có `frame = 0` và `points = 11`. Công cụ ghép dừng khi nội suy vì cần mảng tọa độ. Ngoài ra, sáu Shape Car mang gid 4, trong khi sổ ID bàn giao đã cấp 4 cho Pedestrian. Backup gốc của đề ở nhánh STT 4 trống. Backup nhóm P1 trên cùng nhánh có đúng một Car ở mỗi frame. Các tệp này chưa cung cấp hình học và liên kết ID cần thiết để thay thế bản xuất cá nhân. Cần backup từ chính hai task đã gán frame 11–16 để đối chiếu và ghép lại.
+
+### Bản phục hồi cho nhóm
+
+Sau lần kiểm chéo trên, Phong dùng Codex hỗ trợ dựng đoạn 11–16 cho bản nhóm. Các gid ở frame 11 và 16 lấy từ bản bàn giao hai đầu. Bốn frame giữa được rà trên RGB và LiDAR, rồi nhập thành hai task CVAT riêng. Đã ghép 19 Track, cập nhật lại sổ ID và kiểm tra không có gid lặp trong cùng frame. [Số liệu và nguồn tệp bàn giao](group_report.md).
 
 ## 5. Nhận xét QA
 
