@@ -4,7 +4,6 @@
 
 - Họ tên: Trần Phạm Hoàng Phong
 - MSSV: 2A202603198
-- Email: chưa cung cấp
 - STT trong nhóm (khớp `3.json`): 3
 - Khúc phụ trách (frame): 7–11
 - Vai trò trong nhóm: Giữ sổ ID (`SO_ID.csv` — quản lý duy nhất dãy `gid` toàn nhóm)
@@ -23,8 +22,9 @@
 | 9 | 16 | 13 | 14 |
 | 10 | 17 | 13 | 13 |
 | 11 | 17 | 12 | 12 |
+| **Tổng** | **83** | **67** | **69** |
 
-Bản QA loại 5 nhãn Truck trên xe buýt và 15 khối người đi bộ ngoài mép camera, bổ sung xe đỗ xa gid 16 ở frame 7–10. Số điểm trong cuboid xe này lần lượt là 36, 17, 16, 12 và 7 ở frame 7–11. Frame 11 thiếu điểm để giữ Shape. Chưa xác nhận thời điểm xe hiện lại ở khúc của Quý.
+Bản QA loại 5 nhãn Truck trên xe buýt và 15 khối người đi bộ ngoài mép camera, bổ sung xe đỗ xa gid 16 ở frame 7–10. Số điểm trong cuboid xe này lần lượt là 36, 17, 16, 12 và 7 ở frame 7–11. Frame 11 thiếu điểm để giữ Shape. Trong bản ghép, ID 16 hiện lại ở frame 18.
 
 15 Track kế thừa ID từ bản bàn giao của Vinh, dùng kích thước cố định trong đoạn. Hai keyframe Occluded giữ ID 13 ở frame 7 (8 điểm) và ID 17 ở frame 9 (3 điểm). Đây là cách xử lý vùng dưới 10 điểm theo quyết định đã ghi của STT 2. Mốc Outside sau frame 11 giới hạn tệp cá nhân.
 
@@ -33,7 +33,7 @@ Bản QA loại 5 nhãn Truck trên xe buýt và 15 khối người đi bộ ngo
 - [P1 gốc, 83 Shape](../../nop_bai/p1/goc/3.json) và [P1 sau QA, 67 Shape](../../nop_bai/p1/3.json).
 - [P2 gốc](../../nop_bai/p2/goc/3.json) và [P2 làm việc](../../nop_bai/p2/3.json) xuất từ Task 3.
 - [Task 1 gốc](http://localhost:8080/tasks/1), [Task 2 sau QA](http://localhost:8080/tasks/2), [Task 3 tracking](http://localhost:8080/tasks/3).
-- [Sổ ID](../../SO_ID.csv) tổng hợp các đoạn có bản xuất. Frame đầu/cuối là hai mốc quan sát được trong các đoạn hiện có. Dữ liệu tracking đoạn 12–15 chưa đọc được từ bản STT 4 và ID 18–19 của Khoa đang chờ đối chiếu.
+- [Sổ ID](../../SO_ID.csv) tổng hợp các đoạn có bản xuất. Frame đầu/cuối là hai mốc quan sát được trong các đoạn hiện có. Bản ghép dùng đoạn phục hồi ở frame 12–15. ID 18 và 19 khớp tại frame 16, còn cần kiểm tra cự ly.
 - Frame 7 có 14 cặp Shape ở P1 và 15 cặp theo Track ở P2. Hàm so_sanh của nhóm trả 0 dòng bất đồng ở cả hai phase.
 - Ở frame 11, các ID cần đối chiếu với Quý là 1, 6–15 và 17. Đã nhận bốn tệp STT 4 và kiểm chéo ngày 13/12/2026. Kết quả hiệu chỉnh độc lập của năm thành viên tại frame 0 và 12 chưa được cung cấp.
 

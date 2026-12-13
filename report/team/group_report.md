@@ -1,64 +1,84 @@
-# Báo cáo nhóm — Day 26
+# Day 26 · NhomABCDE · K5-L2
 
-## 1. Thông tin nhóm
+Năm thành viên phụ trách 25 frame. [Bản ghép P1](../../nop_bai/p1/nhom.json) có **297 Shape**. [Bản ghép P2](../../nop_bai/p2/nhom.json) có **19 Track** với 302 khối hiện diện, trong đó 5 khối bị che. Cả bốn điểm nối đều khớp theo công cụ. Nhóm còn cần rà các trường hợp sát ngưỡng 10 điểm, vượt 40 m và thay đổi kích thước xe.
 
-- **Tên nhóm:** NhomABCDE (Lớp K5-L2)
-- **Repo nhóm:** `K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID`
-- **Số thành viên:** 5 (STT 1 `0–3`, STT 2 `3–7`, STT 3 `7–11`, STT 4 `11–16`, STT 5 `16–24`; 4 frame gối: `3, 7, 11, 16`)
-- **Thành viên, MSSV, khúc frame và vai trò:** xem [TEAM.md](../../TEAM.md)
+## 1. Phân công và kết quả từng đoạn
 
-## 2. Quy trình phối hợp và hiệu chỉnh
+Tên thành viên dẫn đến báo cáo cá nhân. Xem [TEAM.md](../../TEAM.md) để đối chiếu mã sinh viên và vai trò.
 
-Cả nhóm làm việc trên một repo fork công khai theo 5 nhánh độc lập (`feat/stt1-tien-lead` … `feat/stt5-khoa-report`), phân chia đúng bảng 5 người trong `PHOI_HOP.md` và giao quyền sở hữu duy nhất từng tệp sổ (`QUYET_DINH.md` → STT 2, `SO_ID.csv` → STT 3, `KIEM_CHEO.md` → STT 4, `group_report.md` → STT 5, ghép `tools/ghep.py` & kiểm tra `tools/kiem_tra.py` → STT 1).
+| Thành viên | Frame | Shape P1 gốc | Shape P1 sau sửa | Track P2 gốc | Track P2 sau sửa |
+|---|---|---:|---:|---:|---:|
+| [Đinh Quốc Tiến](2A202603028_DinhQuocTien.md) | 0–3 | 66 | 66 | 17 | 17 |
+| [Trần Đình Quang Vinh](2A202603041_TranDinhQuangVinh.md) | 3–7 | 88 | 79 | 18 | 17 |
+| [Trần Phạm Hoàng Phong](2A202603198_TranPhamHoangPhong.md) | 7–11 | 83 | 67 | 15 | 15 |
+| [Nguyễn Công Quý](2A202603149_NguyenCongQuy.md) | 11–16 | 6 | 66 | 1 và 6 Shape rời | 14 |
+| [Phùng Danh Khoa](2A202603206_PhungDanhKhoa.md) | 16–24 | 71 | 71 | 11 | 11 |
 
-Tại bước hiệu chỉnh **frame 0 và frame 12**, bản tham khảo ban đầu có `18` khối ở frame 0 và `13` khối ở frame 12; sau khi đối chiếu theo `GUIDELINE.md` (loại xe buýt không thuộc lớp `Truck`, loại xe van/xe đỗ quá xa hoặc ngoài góc camera), bản ghép chốt `15` khối ở frame 0 (`11` Pedestrian, `3` Car, `1` Cyclist) và `12` khối ở frame 12 (`7` Pedestrian, `3` Car, `1` Van, `1` Cyclist). Toàn bộ `14` điểm chốt về phạm vi 40 m, ngưỡng 10 điểm, phân biệt `Pedestrian`/`Cyclist`, và xử lý `Occluded` khi bị che tạm thời được ghi chi tiết trong [QUYET_DINH.md](../../QUYET_DINH.md).
+Đoạn 11–16 trên bản ghép dùng [bản phục hồi của Phong](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/commit/6e92a95). Tệp gốc của Quý vẫn được giữ riêng. Mỗi đoạn đều có frame bàn giao nên cộng trực tiếp các dòng trên sẽ đếm trùng.
 
-| Frame gối | Hai đoạn nối | Kết quả đối chiếu sau sửa |
-|---:|---|---|
-| 3 | STT 1 (Tiến) ↔ STT 2 (Vinh) | Khớp `17/17` cặp ở cả P1 và P2 (`0` lỗi); lệch kích thước tối đa giảm từ `18,04%` xuống `1,11%`, chênh yaw `≤ 8,29°`. |
-| 7 | STT 2 (Vinh) ↔ STT 3 (Phong) | Khớp `14/14` Shape P1 và `15/15` cặp Track P2 (gồm `gid 13` đánh dấu `Occluded`), lệch tâm XY tối đa `0,223 m` (`0` lỗi). |
-| 11 | STT 3 (Phong) ↔ STT 4 (Quý) | Sau phục hồi đoạn `11–16` (giữ nguyên `goc/4.json`), khớp toàn bộ `12/12` cặp ở P1 và P2 (`0` lỗi). |
-| 16 | STT 4 (Quý) ↔ STT 5 (Khoa) | Khớp toàn bộ `9/9` cặp ở P1 và P2 (`0` lỗi), liên thông `gid` (kể cả `gid 18, 19`) trong [SO_ID.csv](../../SO_ID.csv). |
+## 2. Hiệu chỉnh và nối đoạn
 
-## 3. Số liệu bất đồng trước và sau xử lý
+| Frame | Khối tham khảo | Khối bản ghép | Khác biệt chính |
+|---:|---:|---:|---|
+| 0 | 18 | 15 | Bỏ nhãn Truck trên xe buýt, một xe van xa và một xe đỗ xa. |
+| 12 | 13 | 12 | Bỏ nhãn Truck trên xe buýt. Hai người đi bộ bên trái lệch kích thước trên 15% giữa hai bản. |
 
-### Thống kê 5 đoạn trên bản ghép cuối
+Đây là kết quả so hai bộ dữ liệu. Chưa có số đếm riêng của cả năm người ở hai frame này. Xem mục 1 và 9 trong [sổ quyết định](../../QUYET_DINH.md).
 
-| STT | Khúc (frame) | Khối P1 gốc (`goc/`) | Khối P1 sau sửa | Track P2 gốc (`goc/`) | Track P2 sau sửa |
-|---:|---|---:|---:|---:|---:|
-| 1 (Tiến) | 0–3 | 66 | 66 | 17 | 17 |
-| 2 (Vinh) | 3–7 | 88 | 79 | 18 | 17 |
-| 3 (Phong) | 7–11 | 83 | 67 | 15 | 15 |
-| 4 (Quý) | 11–16 | 6 | 66 | 1 (+6 shape) | 14 |
-| 5 (Khoa) | 16–24 | 71 | 71 | 11 | 11 |
-| **Bản ghép nhóm (`nhom.json`)** | **0–24 (25 frame)** | **270 khối (ghép `goc/`)** | **297 khối** | — | **19 Track (317 keyframe)** |
+| Frame nối | Hai đoạn | Cặp P1 khớp | Cặp P2 khớp | Lệch tâm XY lớn nhất | Lệch hướng lớn nhất | Lệch kích thước lớn nhất P1 |
+|---:|---|---:|---:|---:|---:|---:|
+| 3 | Tiến và Vinh | 17/17 | 17/17 | 0,261 m | 8,29° | 1,11% |
+| 7 | Vinh và Phong | 14/14 | 15/15 | 0,223 m | 9,20° | 14,15% |
+| 11 | Phong và Quý | 12/12 | 12/12 | 0 m | 0° | 0% |
+| 16 | Quý và Khoa | 9/9 | 9/9 | 0 m | 0° | 0% |
 
-### So sánh `khac_biet_p1.csv` và `khac_biet_p2.csv`
+Ở frame 7, P2 giữ xe 13 qua lúc bị che. Hai đầu đoạn phục hồi dùng hình học từ đoạn liền kề, vì vậy độ lệch bằng 0 ở frame 11 và 16.
 
-| Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
-|---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | 39 *(f3: 3, f7: 8, f11: 18, f16: 10 trên `goc/`)* | 0 | Khối chỉ một bên gán (thiếu/thừa vật ở frame gối, nhãn `Truck` trên xe buýt, người ngoài mép ảnh) và kích thước lệch > 15% |
-| Phase 2 (`khac_biet_p2.csv`) | 20 tại frame 3 + lỗi định dạng `points` & xung đột lớp `gid 4` tại đoạn 11–16 | 0 | Khác `gid` giữa hai đoạn trước khi đồng bộ theo `SO_ID.csv` (`17` dòng tại frame 3), lỗi xuất `points` ở bản P2 gốc của STT 4 |
+## 3. Chênh lệch trước và sau xử lý
 
-- Bản ghép cuối [nop_bai/p1/nhom.json](../../nop_bai/p1/nhom.json) (`297` Shape) và [nop_bai/p2/nhom.json](../../nop_bai/p2/nhom.json) (`19` Track khớp đủ `19/19` dòng trong [SO_ID.csv](../../SO_ID.csv)) đều đạt **`0 lỗi, 0 cảnh báo`** khi chạy `python tools/kiem_tra.py --phase 1 --so-nguoi 5` và `--phase 2 --so-nguoi 5`.
+Số dòng dưới đây được tính lại bằng [ghep.py](../../tools/ghep.py) từ các tệp gốc và bản sau sửa. Một cặp có thể có nhiều chênh lệch.
 
-## 4. Ba ca khó nhất
+| Phase | Hai bản gốc | Sau xử lý | Lỗi thường gặp |
+|---|---|---:|---|
+| P1 | 39 dòng trên bốn điểm nối | 0 | 34 khối chỉ một bên gán và 5 dòng lệch kích thước trên 15%. |
+| P2 | 38 dòng tại hai điểm nối đọc được. Không có tổng cho cả chuỗi gốc. | 0 | 32 dòng khác ID, 4 dòng lệch kích thước và 2 khối thừa ở hai điểm nối đầu. |
 
-1. **Frame 3–10, `Car` `gid 16` (ranh giới 40 m và ngưỡng 10 điểm LiDAR):** Tâm xe cách gốc PCD khoảng `40,07–40,28 m`; tại frame 3, khối của STT 1 chứa `9` điểm trong khi khối của STT 2 chứa `13` điểm (còn ở đoạn STT 3 frame 7–10 có `10–33` điểm nằm trong bán kính 40 m). Nhóm chốt tạm giữ `gid 16` theo phần thân xe nằm trong vùng 40 m để tránh đứt Track và ghi rõ giả định vào mục 12–13 của `QUYET_DINH.md`.
-2. **Frame 4 (`Pedestrian` `gid 17`), frame 7 (`Car` `gid 13`) và frame 9 (`Pedestrian` `gid 17`) — vật bị che còn dưới 10 điểm rồi hiện lại:** Tại các frame này số điểm LiDAR giảm xuống `3–8` điểm do bị xe hoặc thân cây che khuất tạm thời. Nhóm thống nhất bỏ `Shape` ở Phase 1 tại các frame dưới 10 điểm, nhưng ở Phase 2 **giữ nguyên một Track và bật cờ `Occluded`** xuyên qua frame khuất thay vì cắt làm hai `gid` (mục 7 & 11 của `QUYET_DINH.md`).
-3. **Frame 14–24, hai người đi bộ xa bên phải (`gid 18` và `gid 19`):** Hai người đi qua vùng cột che ở vỉa hè phải (frame 19 và 22 chỉ còn `3–4` điểm) và theo kiểm tra của STT 2, các Shape của hai đối tượng này nằm ở rìa xa (`> 47 m` từ gốc PCD). Nhóm giữ nhất quán liên kết Track bằng cờ `Occluded` tại frame 19 và 22, đồng bộ đầy đủ vào `SO_ID.csv` để đạt `0` lỗi nối tại frame 16, đồng thời ghi đề xuất rà lại chuẩn đo cự ly vào mục 14 của `QUYET_DINH.md`.
+| Frame | P1 gốc | P1 sau sửa | P2 gốc | P2 sau sửa |
+|---:|---:|---:|---:|---:|
+| 3 | 3 | 0 | 20 | 0 |
+| 7 | 8 | 0 | 18 | 0 |
+| 11 | 18 | 0 | Không đọc được đoạn 4 | 0 |
+| 16 | 10 | 0 | Không đọc được đoạn 4 | 0 |
 
-## 5. Tổng hợp đóng góp
+Trong [P2 gốc của Quý](../../nop_bai/p2/goc/4.json), trường `points` chứa số nguyên ở vị trí cần mảng tọa độ. Hai điểm nối liên quan không thể tính trên bộ gốc. [Biên bản kiểm chéo](../../KIEM_CHEO.md) ghi rõ các lần kiểm trung gian.
 
-Chi tiết đóng góp và tệp bằng chứng của từng thành viên nằm trong [TEAM.md](../../TEAM.md), [KIEM_CHEO.md](../../KIEM_CHEO.md) và 5 báo cáo cá nhân:
-- STT 1 (`0–3`, Trưởng nhóm): [2A202603028_DinhQuocTien.md](2A202603028_DinhQuocTien.md)
-- STT 2 (`3–7`, Giữ guideline): [2A202603041_TranDinhQuangVinh.md](2A202603041_TranDinhQuangVinh.md)
-- STT 3 (`7–11`, Giữ sổ ID): [2A202603198_TranPhamHoangPhong.md](2A202603198_TranPhamHoangPhong.md)
-- STT 4 (`11–16`, QC): [2A202603149_NguyenCongQuy.md](2A202603149_NguyenCongQuy.md)
-- STT 5 (`16–24`, Báo cáo nhóm & Kiểm hướng/kích thước): [2A202603206_PhungDanhKhoa.md](2A202603206_PhungDanhKhoa.md)
+## 4. Ba trường hợp cần lưu ý
 
-## 6. Nếu làm lại (đề xuất bổ sung guideline)
+| Frame và ID | Quan sát | Xử lý trong dữ liệu | Cần thống nhất |
+|---|---|---|---|
+| 3–10 · Xe 16 | Tâm cách gốc PCD khoảng 40,28–40,51 m. Frame 3 có 9 điểm trong khối của Tiến và 13 điểm trong khối của Vinh. | Bản ghép giữ khối từ đoạn của Tiến ở frame 3. | Xác định cách đo 40 m và rà lại mép xe. Độ dài xe thay đổi khoảng 0,36 m trong cả chuỗi. |
+| 4, 7, 9 · Người 17 và xe 13 | Các khối lần lượt còn 5, 8 và 3 điểm. Vật hiện lại ở frame tiếp theo. | P1 bỏ Shape. P2 giữ ID, bật Occluded. | Quy định rõ cách xử lý vùng còn 1–9 điểm. |
+| 14–24 · Người 18 và 19 | 19 Shape có điểm gần nhất cách gốc PCD ít nhất 47,47 m. | Bản ghép vẫn giữ hai Track. Người 18 bị che ở frame 19 và người 19 bị che ở frame 22. | Kiểm tra hệ tọa độ và phạm vi trước khi chốt hai ID. |
 
-1. **Làm rõ chuẩn đo cự ly 40 m trong `GUIDELINE.md`:** Quy định cụ thể đo 40 m theo tâm khối 3D hay theo điểm gần nhất của thân vật, đồng thời bổ sung quy tắc cho xe buýt (loại hẳn hay gộp lớp) để tránh lệch số vật ngay từ bước hiệu chỉnh frame 0 và 12.
-2. **Bổ sung quy tắc cho vật bị che tạm thời còn 1–9 điểm:** Nêu rõ ở Phase 1 bỏ hay giữ Shape, và ở Phase 2 cho phép đặt `Occluded` khi điểm giảm dưới 10 nhưng vật vẫn đi tiếp ở frame liền sau.
-3. **Siết quy trình kiểm tra sớm trước khi ghép:** Bắt buộc mỗi thành viên chạy thử `tools/ghep.py` cặp kề nhau ở frame gối và kiểm tra không giải nén `.zip` backup trong thư mục repo (tránh lộ `temp_cvat/` hay `nhom_p1.zip`), đồng thời lưu lại bản chụp `khac_biet_p1/p2.csv` lần ghép đầu làm bằng chứng so sánh trước/sau.
+## 5. Số khối thực sự đóng góp vào bản ghép
+
+Mỗi frame gối được lấy một lần từ đoạn trước. Cột P2 đếm số khối hiện diện theo frame, bao gồm khối bị che.
+
+| Đoạn | Frame được lấy | Shape P1 | Khối P2 | Khối bị che |
+|---|---|---:|---:|---:|
+| Tiến | 0–3 | 66 | 66 | 0 |
+| Vinh | 4–7 | 62 | 64 | 2 |
+| Phong | 8–11 | 53 | 54 | 1 |
+| Quý · bản phục hồi | 12–16 | 54 | 54 | 0 |
+| Khoa | 17–24 | 62 | 64 | 2 |
+| **Cả nhóm** | **0–24** | **297** | **302** | **5** |
+
+P1 có 191 Pedestrian, 70 Car, 22 Van và 14 Cyclist. P2 có 317 keyframe gồm 302 khối hiện diện và 15 mốc Outside. Cả 19 Track khớp lớp và frame đầu, cuối với [sổ ID](../../SO_ID.csv).
+
+## 6. Đề xuất cho lần sau
+
+- Thống nhất cách đo khoảng cách trước khi chia đoạn, kèm ví dụ về xe nằm một phần trong bán kính 40 m.
+- Tách ví dụ cho vật còn 1–9 điểm, vật bị che hoàn toàn và vật đã rời vùng quan sát.
+- Kiểm tra kiểu dữ liệu của từng tệp trước khi ghép. Lưu kết quả lần đầu và lần cuối cùng mã commit để tránh nhầm số liệu.
+
+**Nguồn và giới hạn.** AI biên tập báo cáo này từ bản nhóm `e08c0c8` và tính lại các bảng từ JSON. Một số đoạn có nhãn và báo cáo do AI tạo, như đã ghi trong báo cáo cá nhân. Kiểm tra cấu trúc và đối chiếu ID không xác nhận độ khít của mọi khối hay việc đáp ứng [quy định của lớp](../../RULES.md).

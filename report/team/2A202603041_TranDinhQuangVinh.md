@@ -4,7 +4,11 @@
 
 ## 1. Phần việc của Vinh
 
-Vinh phụ trách đoạn từ frame 3 đến frame 7, theo dõi quy ước gán nhãn và quản lý [sổ quyết định](../../QUYET_DINH.md). Vinh đã đối chiếu kết quả và chỉ ra bốn người chưa có khối trên đám mây điểm. Bốn người này nằm sau xe, ngoài góc nhìn của camera trước. Bản P1 ban đầu giữ các khối đó ở frame 4 để đối chiếu. Bản sau đã loại chúng theo tiêu chí về tầm nhìn.
+| Thành viên | Phụ trách | Frame bàn giao | Đoạn kiểm chéo |
+|---|---|---|---|
+| Trần Đình Quang Vinh | Frame 3–7 và sổ quyết định | 3 với Tiến, 7 với Phong | 7–11 của Phong |
+
+Vinh đã đối chiếu kết quả và chỉ ra bốn người chưa có khối trên đám mây điểm. Bốn người này nằm sau xe, ngoài góc nhìn của camera trước. Bản P1 ban đầu giữ các khối đó ở frame 4 để đối chiếu. Bản sau đã loại chúng theo tiêu chí về tầm nhìn.
 
 Đoạn của Vinh có **79 cuboid và 17 Track**. Frame 3 nối với đoạn của Tiến, frame 7 nối với đoạn của Phong. Khi ghép, nhóm lấy frame 3 từ đoạn của Tiến và frame 4–7 từ đoạn của Vinh.
 
@@ -83,10 +87,14 @@ Cả bốn frame gối 3, 7, 11 và 16 có 0 dòng chênh theo công cụ. Kiể
 
 ## 6. Tệp đối chiếu
 
+[Báo cáo nhóm](group_report.md) · [Biên bản kiểm chéo](../../KIEM_CHEO.md) · [Sổ ID](../../SO_ID.csv)
+
 | Phase | Trước đồng bộ | Sau đồng bộ |
 |---|---|---|
 | 1 | [88 Shape](../../nop_bai/p1/goc/2.json) | [79 Shape](../../nop_bai/p1/2.json) |
 | 2 | [18 Track](../../nop_bai/p2/goc/2.json) | [17 Track](../../nop_bai/p2/2.json) |
+
+Sau khi bỏ frame 3 đã lấy từ đoạn của Tiến, phần đóng góp của Vinh gồm 62 Shape P1 và 64 khối P2.
 
 ## 7. Nhận xét kỹ thuật
 
