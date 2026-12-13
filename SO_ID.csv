@@ -1,1 +1,20 @@
 gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
+1,Pedestrian,"Áo trắng, bên phải gần lòng đường",0,11,1
+2,Pedestrian,"Áo tối, cạnh người áo trắng",0,9,1
+3,Pedestrian,"Áo tối, giữa nhóm năm người",0,8,1
+4,Pedestrian,"Áo xám, cạnh người ngoài cùng",0,6,1
+5,Pedestrian,"Ngoài cùng bên phải, sát mép ảnh",0,4,1
+6,Pedestrian,"Bên trái, người cao phía tòa nhà",0,18,1
+7,Pedestrian,"Bên trái, người cạnh xe đỗ",0,19,1
+8,Pedestrian,"Nhóm ba người phía xa bên phải, gần đường",0,24,1
+9,Pedestrian,"Nhóm ba người phía xa bên phải, ở giữa",0,24,1
+10,Pedestrian,"Nhóm ba người phía xa bên phải, ngoài cùng",0,24,1
+11,Car,"Xe đỗ gần nhất bên trái, thấy đuôi",0,11,1
+12,Car,"Xe thứ hai bên trái, đầu hướng về camera",0,19,1
+13,Car,Xe thấp phía sau xe thứ hai bên trái,0,24,1
+14,Cyclist,"Người đạp xe trên đường, đi ngược chiều",0,11,1
+15,Van,Xe van xanh đi ngược chiều,1,22,1
+16,Car,"Xe đỗ xa bên trái, bị che một phần",1,24,1
+17,Pedestrian,"Người bên phải, sau nhóm năm người",0,11,1
+18,Pedestrian,"Người phía xa bên phải, gần lòng đường hơn (ID tạm STT 5)",16,24,5
+19,Pedestrian,"Người phía xa bên phải, ngoài cùng (ID tạm STT 5)",16,23,5
