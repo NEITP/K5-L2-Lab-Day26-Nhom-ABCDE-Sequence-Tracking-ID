@@ -12,7 +12,7 @@
 
 ## 2. Phạm vi và nguồn
 
-Đoạn phụ trách gồm 5 frame (7–11) trong chuỗi 25 frame LiDAR/RGB. Bản gốc lấy từ backup Task 1. Công việc rà ảnh, đo điểm, chỉnh cuboid và nối Track có Codex hỗ trợ. Số liệu dưới đây ghi nhận kết quả trên bản xuất CVAT, chưa có xác nhận kiểm chéo của chủ khúc 11–16.
+Đoạn phụ trách gồm 5 frame (7–11) trong chuỗi 25 frame LiDAR/RGB. Bản gốc lấy từ backup Task 1. Công việc rà ảnh, đo điểm, chỉnh cuboid và nối Track có Codex hỗ trợ. Số liệu dưới đây ghi nhận kết quả trên bản xuất CVAT, đã đối chiếu với bản STT 4 ở commit 7899058.
 
 ## 3. Cuboid và tracking
 
@@ -33,9 +33,9 @@ Bản QA loại 5 nhãn Truck trên xe buýt và 15 khối người đi bộ ngo
 - [P1 gốc, 83 Shape](../../nop_bai/p1/goc/3.json) và [P1 sau QA, 67 Shape](../../nop_bai/p1/3.json).
 - [P2 gốc](../../nop_bai/p2/goc/3.json) và [P2 làm việc](../../nop_bai/p2/3.json) xuất từ Task 3.
 - [Task 1 gốc](http://localhost:8080/tasks/1), [Task 2 sau QA](http://localhost:8080/tasks/2), [Task 3 tracking](http://localhost:8080/tasks/3).
-- [Sổ ID](../../SO_ID.csv) tổng hợp các đoạn có bản xuất. Frame đầu/cuối là hai mốc quan sát được trong các đoạn hiện có. Đoạn 12–15 còn thiếu và ID 18–19 của Khoa đang chờ đối chiếu.
+- [Sổ ID](../../SO_ID.csv) tổng hợp các đoạn có bản xuất. Frame đầu/cuối là hai mốc quan sát được trong các đoạn hiện có. Dữ liệu tracking đoạn 12–15 chưa đọc được từ bản STT 4 và ID 18–19 của Khoa đang chờ đối chiếu.
 - Frame 7 có 14 cặp Shape ở P1 và 15 cặp theo Track ở P2. Hàm so_sanh của nhóm trả 0 dòng bất đồng ở cả hai phase.
-- Ở frame 11, các ID cần đối chiếu với Quý là 1, 6–15 và 17. Chưa có tệp gốc STT 4 để kiểm chéo. Kết quả hiệu chỉnh độc lập của năm thành viên tại frame 0 và 12 chưa được cung cấp.
+- Ở frame 11, các ID cần đối chiếu với Quý là 1, 6–15 và 17. Đã nhận bốn tệp STT 4 và kiểm chéo ngày 13/12/2026. Kết quả hiệu chỉnh độc lập của năm thành viên tại frame 0 và 12 chưa được cung cấp.
 
 ### Mốc bàn giao tại frame 11
 
@@ -55,6 +55,12 @@ Tâm khối trong hệ tọa độ PCD của bài, đơn vị mét. STT 4 có th
 | 14 | Cyclist | 18.41 | 4.01 | -0.83 |
 | 15 | Van | 31.29 | 3.50 | -0.78 |
 | 17 | Pedestrian | 22.61 | -9.06 | -0.70 |
+
+### Kết quả kiểm chéo STT 4
+
+Đối chiếu commit [7899058 của Quý](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/commit/7899058) với bản xuất riêng của từng chủ khúc. P1 của Quý có một Car ở mỗi frame 11–16. Ở frame 11, hàm ghép không tìm được cặp nào giữa 12 Shape của Phong và một Shape của Quý. Ở frame 16, kết quả tương tự giữa một Shape của Quý và chín Shape của Khoa. Tổng cộng 23 dòng bất đồng. Cả sáu Shape STT 4 đều lưu 24 số theo tám đỉnh. Công cụ ghép của bài đọc tâm, góc quay và kích thước từ các vị trí đầu của mảng.
+
+Ở P2 của Quý, keyframe đầu có `frame = 0` và `points = 11`. Công cụ ghép dừng khi nội suy vì cần mảng tọa độ. Ngoài ra, sáu Shape Car mang gid 4, trong khi sổ ID bàn giao đã cấp 4 cho Pedestrian. Backup gốc của đề ở nhánh STT 4 trống. Backup nhóm P1 trên cùng nhánh có đúng một Car ở mỗi frame. Các tệp này chưa cung cấp hình học và liên kết ID cần thiết để thay thế bản xuất cá nhân. Cần backup từ chính hai task đã gán frame 11–16 để đối chiếu và ghép lại.
 
 ## 5. Nhận xét QA
 
