@@ -54,15 +54,40 @@ Bảng ghi tọa độ tâm theo mét trong hệ của tệp PCD. Hai ID 4 và 5
 | 16 | Car | Hatchback đen xa hơn trên dãy đỗ trái, thấy đuôi xe | 39.83 | 5.98 | Hiện |
 | 17 | Pedestrian | Áo sáng ở xa hơn, sát hàng cây bên phải | 21.45 | -9.28 | Hiện |
 
-Vinh xác nhận đã đối chiếu. Ở thời điểm lập báo cáo, nhánh STT 3 chưa có tệp `3.json` để chạy lại phép kiểm tự động tại frame 7. Kết quả 0 dòng chênh lệch chỉ áp dụng cho điểm nối với STT 1.
+Ngày 13/12/2026, AI kiểm chéo lại với [P1](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p1/3.json) và [P2](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p2/3.json) của Phong. Ở frame 7, cả 14 cặp Shape và 15 cặp theo Track đều khớp trong ngưỡng của công cụ. Độ lệch tâm XY lớn nhất là 0,223 m. Cả hai bên đều đánh dấu ID 13 bị che.
 
-## 4. Tệp đối chiếu
+## 4. Kiểm chéo STT 3 · frame 7–11
+
+Phép kiểm dùng ảnh camera, điểm PCD và khối 3D. Với mỗi khối, trừ tọa độ tâm, xoay các điểm về trục khối theo góc yaw rồi đếm các điểm nằm trong ba cặp mặt đối diện. Cột cuối lấy số điểm nhỏ nhất trong các Shape của frame.
+
+| Frame | Shape P1 | Khối P2 | ID bị che và số điểm | Ít điểm nhất trong P1 |
+|---:|---:|---:|---|---:|
+| 7 | 14 | 15 | 13 · 8 điểm | 11 |
+| 8 | 15 | 15 | — | 11 |
+| 9 | 13 | 14 | 17 · 3 điểm | 16 |
+| 10 | 13 | 13 | — | 12 |
+| 11 | 12 | 12 | — | 49 |
+| **Tổng** | **67** | **69** | **2 lần bị che** | **11** |
+
+- **P1.** So với bản STT 2 sau đồng bộ, [P1 gốc của STT 3](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p1/goc/3.json) có 7 dòng chênh tại frame 7. Thiếu xe 16, thừa một Truck và hai người, kích thước lệch ở hai người bên trái và người đi xe đạp. Bản P1 sau sửa còn 0 dòng chênh.
+- **P2.** Tất cả 67 Shape đều ghép được với khối cùng lớp trên Track. Hai khối bổ sung bị che. Trong đoạn có 15 Track, kích thước ổn định và không trùng gid trong cùng frame. ID 13 hiện rõ hơn ở frame 8. ID 17 bị cây che ở frame 9 và xuất hiện lại ở frame 10.
+- **Ranh giới 40 m.** Tâm xe 16 cách gốc PCD khoảng 40,28 m. Trong các Shape của Phong ở frame 7–10 lần lượt có 33, 13, 10 và 11 điểm trong bán kính 40 m. [Sổ quyết định](../../QUYET_DINH.md) ghi rõ giả định tạm giữ xe này.
+
+## 5. Kiểm tra bản ghép của nhóm
+
+AI ghép lại năm đoạn từ [bản 6e92a95 của Phong](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/tree/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai) bằng `ghep.py`. Hai JSON kết quả trùng dữ liệu với bản ghép đã lưu. P1 có 297 Shape. P2 có 19 Track với 302 khối kể cả 5 lần bị che. Cả 19 ID đều khớp lớp và frame đầu, cuối trong [sổ ID của bản này](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/SO_ID.csv).
+
+Cả bốn frame gối 3, 7, 11 và 16 có 0 dòng chênh theo công cụ. Kiểm tra cấu trúc bằng `kiem_tra.py` cho năm người đạt cả hai phase. Kết quả này phụ thuộc vào đoạn 11–16 đã được phục hồi trên nhánh Phong. Dùng trực tiếp tệp STT 4 tại `7899058` cho 23 dòng chênh ở P1 và lỗi kiểu dữ liệu `points` ở P2.
+
+**Các điểm cần nhóm xem lại** gồm xe 16 tại frame 3 do STT 1 đóng góp chỉ có 9 điểm, 19 Shape của ID 18 và 19 nằm ngoài 40 m, cùng thay đổi kích thước một số xe giữa các đoạn. Ví dụ chiều dài của xe 16 trong P2 dao động khoảng 0,36 m. Công cụ kiểm tra cấu trúc không đánh giá các trường hợp này. Bản kiểm chéo giữ nguyên nhãn của các thành viên.
+
+## 6. Tệp đối chiếu
 
 | Phase | Trước đồng bộ | Sau đồng bộ |
 |---|---|---|
 | 1 | [88 Shape](../../nop_bai/p1/goc/2.json) | [79 Shape](../../nop_bai/p1/2.json) |
 | 2 | [18 Track](../../nop_bai/p2/goc/2.json) | [17 Track](../../nop_bai/p2/2.json) |
 
-## 5. Nhận xét kỹ thuật
+## 7. Nhận xét kỹ thuật
 
-Đếm riêng từng frame sẽ bỏ qua hai trường hợp vật hiện lại sau khi bị che. ID 17 ở frame 4 và ID 13 ở frame 7 có ít hơn 10 điểm trong vùng dự kiến. P1 bỏ Shape ở hai vị trí này. P2 giữ ID và đánh dấu Occluded dựa trên quan sát các frame liền kề. Đây là cách xử lý đề xuất cho trường hợp còn 1–9 điểm. Cần phân biệt với Outside khi vật thực sự rời vùng quan sát. Kết quả tự đánh giá của từng thành viên và số liệu kiểm chéo toàn nhóm không thể suy ra từ JSON.
+Đếm riêng từng frame sẽ bỏ qua hai trường hợp vật hiện lại sau khi bị che. ID 17 ở frame 4 và ID 13 ở frame 7 có ít hơn 10 điểm trong vùng dự kiến. P1 bỏ Shape ở hai vị trí này. P2 giữ ID và đánh dấu Occluded dựa trên quan sát các frame liền kề. Đây là cách xử lý đề xuất cho trường hợp còn 1–9 điểm. Cần phân biệt với Outside khi vật thực sự rời vùng quan sát. Đối chiếu hai mốc 0 và 12 được ghi tại mục 1 và 9 của sổ quyết định. Chưa có số đếm độc lập của năm thành viên.
