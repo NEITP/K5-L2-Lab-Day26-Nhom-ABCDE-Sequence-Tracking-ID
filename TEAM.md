@@ -4,7 +4,7 @@
 
 - Tên nhóm: NhomABCDE
 - Lớp / Level: K5-L2
-- Repo nhóm: `K5-L2L3-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID` (`https://github.com/NEITP/K5-L2L3-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID`)
+- Repo nhóm: `K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID` (`https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID`)
 
 ## Thành viên
 
@@ -12,7 +12,7 @@ Số thứ tự (`STT`) trong bảng này khớp với tên tệp cá nhân `1.j
 
 | STT | Họ tên | MSSV | Email | Khúc (frame) | Vai trò |
 | --: | ------ | ---- | ----- | ------------ | ------- |
-|   1 | Đinh Quốc Tiến (Lead) | 2A202603028 | dinhquoctien230302@gmail.com | 0–3 | Trưởng nhóm (`TEAM.md`, ghép `tools/ghep.py`, `tools/kiem_tra.py`, nộp form Phase 1, quản lý `main`) |
+|   1 | Đinh Quốc Tiến (Lead) | 2A202603028 | 101045359+NEITP@users.noreply.github.com | 0–3 | Trưởng nhóm (`TEAM.md`, ghép `tools/ghep.py`, `tools/kiem_tra.py`, nộp form Phase 1, quản lý `main`) |
 |   2 | Trần Đình Quang Vinh | 2A202603041 | cap-nhat-khi-nop | 3–7 | Giữ guideline (`QUYET_DINH.md`, chốt ca khó & hiệu chỉnh frame 0, 12) |
 |   3 | Trần Phạm Hoàng Phong | 2A202603198 | cap-nhat-khi-nop | 7–11 | Giữ sổ ID (`SO_ID.csv`, điều phối dãy `gid` nối tiếp qua các frame gối) |
 |   4 | Nguyễn Công Quý | 2A202603149 | cap-nhat-khi-nop | 11–16 | QC (`KIEM_CHEO.md`, tổng hợp biên bản kiểm chéo vòng tròn) |
