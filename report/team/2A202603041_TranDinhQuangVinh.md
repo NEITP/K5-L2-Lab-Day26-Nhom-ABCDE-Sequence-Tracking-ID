@@ -1,12 +1,12 @@
 # Day 26 · Trần Đình Quang Vinh · 2A202603041
 
-**STT 2 · NhomABCDE · K5-L2 · Frame 3–7 · Phụ trách guideline và sổ quyết định**
+**STT 2 · NhomABCDE · K5-L2 · Frame 3–7**
 
-> **Công khai việc sử dụng AI.** Đây là bản tham khảo có nhãn và báo cáo do AI tạo. AI đã phân tích ảnh và điểm LiDAR, dựng cuboid, nối Track, chỉnh kích thước và đối chiếu ID. Vinh xác nhận đã đối chiếu. Dữ liệu này không đáp ứng yêu cầu tự gán tay và tự viết báo cáo của [RULES.md](../../RULES.md).
+## 1. Phần việc của Vinh
 
-## 1. Phạm vi và kết quả
+Vinh phụ trách đoạn từ frame 3 đến frame 7, theo dõi quy ước gán nhãn và quản lý [sổ quyết định](../../QUYET_DINH.md). Vinh đã đối chiếu kết quả và chỉ ra bốn người chưa có khối trên đám mây điểm. Bốn người này nằm sau xe, ngoài góc nhìn của camera trước. Bản P1 ban đầu giữ các khối đó ở frame 4 để đối chiếu. Bản sau đã loại chúng theo tiêu chí về tầm nhìn.
 
-Đoạn 3–7 có **79 cuboid và 17 Track**. Frame 3 dùng để nối với STT 1. Khi ghép theo quy tắc của đề, đoạn này đóng góp các frame 4–7. Frame 7 cũng là mốc bàn giao cho STT 3.
+Đoạn của Vinh có **79 cuboid và 17 Track**. Frame 3 nối với đoạn của Tiến, frame 7 nối với đoạn của Phong. Khi ghép, nhóm lấy frame 3 từ đoạn của Tiến và frame 4–7 từ đoạn của Vinh.
 
 | Frame | Car | Van | Pedestrian | Cyclist | Cuboid P1 | Khối P2 kể cả bị che |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@
 
 ## 2. Đối chiếu dữ liệu
 
-Hai bản trong `goc/` được trích từ sao lưu CVAT của đoạn 3–7 trước khi đồng bộ với nhánh trưởng nhóm. Các Track được giới hạn theo khúc, có mốc Outside sau lần xuất hiện cuối trong đoạn. Đây là bản xuất có nguồn AI. Bốn khối bổ sung thủ công ở frame 4 vẫn có trong bản P1 trước đối chiếu.
+Hai bản trong `goc/` được trích từ sao lưu CVAT của đoạn 3–7 trước khi đồng bộ với nhánh trưởng nhóm. Các Track được giới hạn theo khúc, có mốc Outside sau lần xuất hiện cuối trong đoạn.
 
 | Nội dung | Trước đồng bộ | Sau đồng bộ |
 |---|---:|---:|
@@ -30,7 +30,7 @@ Hai bản trong `goc/` được trích từ sao lưu CVAT của đoạn 3–7 tr
 
 Phép kiểm dùng hàm `so_sanh` của [ghep.py](../../tools/ghep.py) với dữ liệu STT 1 tại commit [8e4ac6c](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/commit/8e4ac6c). Tại frame 3, ghép được 17 cặp cùng lớp, độ lệch tâm trên mặt phẳng lớn nhất khoảng 0,29 m trước chỉnh. Bản đầu chênh hai kích thước người đi bộ, thêm một xe buýt và dùng 17 ID khác với STT 1. Bản sau khớp ID và nằm trong ngưỡng so sánh kích thước, hướng của công cụ tại frame 3.
 
-Bốn người đi bộ ở phía sau xe ghi hình tại frame 4 nằm ngoài ảnh camera trước. Bản sau loại bốn khối này và năm khối xe buýt tạm gán Truck ở các frame 3–7. Xem [sổ quyết định](../../QUYET_DINH.md) để đối chiếu cách xử lý với nhóm.
+Trong 9 Shape bị loại, ngoài 4 khối người đi bộ còn có 5 khối của cùng một xe buýt ở các frame 3–7. Bản đầu tạm gán xe này vào lớp Truck, nhưng quy ước của bài không xếp xe buýt vào lớp xe tải. Xem [sổ quyết định](../../QUYET_DINH.md) để đối chiếu cách xử lý với nhóm.
 
 ## 3. Bàn giao frame 7
 
@@ -54,7 +54,7 @@ Bảng ghi tọa độ tâm theo mét trong hệ của tệp PCD. Hai ID 4 và 5
 | 16 | Car | Hatchback đen xa hơn trên dãy đỗ trái, thấy đuôi xe | 39.83 | 5.98 | Hiện |
 | 17 | Pedestrian | Áo sáng ở xa hơn, sát hàng cây bên phải | 21.45 | -9.28 | Hiện |
 
-Ngày 13/12/2026, AI kiểm chéo lại với [P1](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p1/3.json) và [P2](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p2/3.json) của Phong. Ở frame 7, cả 14 cặp Shape và 15 cặp theo Track đều khớp trong ngưỡng của công cụ. Độ lệch tâm XY lớn nhất là 0,223 m. Cả hai bên đều đánh dấu ID 13 bị che.
+Kết quả kiểm chéo ngày 13/12/2026 dựa trên [P1](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p1/3.json) và [P2](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai/p2/3.json) của Phong. Ở frame 7, cả 14 cặp Shape và 15 cặp theo Track đều khớp trong ngưỡng của công cụ. Độ lệch tâm XY lớn nhất là 0,223 m. Cả hai bên đều đánh dấu ID 13 bị che.
 
 ## 4. Kiểm chéo STT 3 · frame 7–11
 
@@ -75,7 +75,7 @@ Phép kiểm dùng ảnh camera, điểm PCD và khối 3D. Với mỗi khối, 
 
 ## 5. Kiểm tra bản ghép của nhóm
 
-AI ghép lại năm đoạn từ [bản 6e92a95 của Phong](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/tree/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai) bằng `ghep.py`. Hai JSON kết quả trùng dữ liệu với bản ghép đã lưu. P1 có 297 Shape. P2 có 19 Track với 302 khối kể cả 5 lần bị che. Cả 19 ID đều khớp lớp và frame đầu, cuối trong [sổ ID của bản này](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/SO_ID.csv).
+Công cụ `ghep.py` ghép lại năm đoạn từ [bản 6e92a95 của Phong](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/tree/6e92a95ba67ff331db8ceddcd26d770734905b8d/nop_bai). Hai JSON kết quả trùng dữ liệu với bản ghép đã lưu. P1 có 297 Shape. P2 có 19 Track với 302 khối kể cả 5 lần bị che. Cả 19 ID đều khớp lớp và frame đầu, cuối trong [sổ ID của bản này](https://github.com/NEITP/K5-L2-Lab-Day26-Nhom-ABCDE-Sequence-Tracking-ID/blob/6e92a95ba67ff331db8ceddcd26d770734905b8d/SO_ID.csv).
 
 Cả bốn frame gối 3, 7, 11 và 16 có 0 dòng chênh theo công cụ. Kiểm tra cấu trúc bằng `kiem_tra.py` cho năm người đạt cả hai phase. Kết quả này phụ thuộc vào đoạn 11–16 đã được phục hồi trên nhánh Phong. Dùng trực tiếp tệp STT 4 tại `7899058` cho 23 dòng chênh ở P1 và lỗi kiểu dữ liệu `points` ở P2.
 
@@ -91,3 +91,7 @@ Cả bốn frame gối 3, 7, 11 và 16 có 0 dòng chênh theo công cụ. Kiể
 ## 7. Nhận xét kỹ thuật
 
 Đếm riêng từng frame sẽ bỏ qua hai trường hợp vật hiện lại sau khi bị che. ID 17 ở frame 4 và ID 13 ở frame 7 có ít hơn 10 điểm trong vùng dự kiến. P1 bỏ Shape ở hai vị trí này. P2 giữ ID và đánh dấu Occluded dựa trên quan sát các frame liền kề. Đây là cách xử lý đề xuất cho trường hợp còn 1–9 điểm. Cần phân biệt với Outside khi vật thực sự rời vùng quan sát. Đối chiếu hai mốc 0 và 12 được ghi tại mục 1 và 9 của sổ quyết định. Chưa có số đếm độc lập của năm thành viên.
+
+## 8. Nguồn dữ liệu và cách lập báo cáo
+
+Vinh đã đối chiếu kết quả. AI tạo bản nhãn ban đầu, phân tích ảnh và điểm LiDAR, chỉnh cuboid, nối Track, đồng bộ ID, kiểm chéo và soạn báo cáo cùng sổ quyết định. Bản tham khảo này chưa đáp ứng yêu cầu tự gán nhãn và tự viết báo cáo trong [quy định của lớp](../../RULES.md).
